@@ -1,0 +1,31 @@
+openapi: 3.0.3
+info: { title: Blinkut Flash Sale API, version: 1.0.0 }
+servers: [{ url: http://localhost:8080 }]
+paths:
+  /api/stores/{storeId}/products:
+    get:
+      parameters: [{ in: path, name: storeId, required: true, schema: { type: string } }]
+      responses: { '200': { description: Store product stock list } }
+  /api/cart/reserve:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [store_id, product_id, qty]
+              properties: { store_id: {type: string}, product_id: {type: string}, qty: {type: integer, minimum: 1} }
+      responses: {'200': {description: Reservation created}, '409': {description: Sold out}, '429': {description: Load shed}}
+  /api/checkout:
+    post:
+      parameters: [{in: header, name: Idempotency-Key, required: true, schema: {type: string}}]
+      responses: {'200': {description: Order created}}
+  /api/orders/{id}:
+    get:
+      parameters: [{in: path, name: id, required: true, schema: {type: string}}]
+      responses: {'200': {description: Order status}}
+  /api/payments/webhook:
+    post:
+      parameters: [{in: header, name: X-Signature, required: true, schema: {type: string}}]
+      responses: {'200': {description: Webhook accepted}, '401': {description: Invalid signature}}

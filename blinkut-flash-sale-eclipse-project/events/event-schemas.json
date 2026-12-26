@@ -1,0 +1,26 @@
+{
+  "InventoryReserved": {
+    "reservation_id": "string",
+    "store_id": "string",
+    "product_id": "string",
+    "qty": "integer"
+  },
+  "InventoryConfirmed": {
+    "reservation_id": "string",
+    "product_id": "string"
+  },
+  "InventoryReleased": {
+    "reservation_id": "string",
+    "product_id": "string"
+  },
+  "PaymentRequested": {
+    "order_id": "string",
+    "reservation_id": "string"
+  },
+  "OrderConfirmed": {
+    "order_id": "string"
+  },
+  "OrderFailed": {
+    "order_id": "string"
+  }
+}
